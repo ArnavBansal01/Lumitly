@@ -1,0 +1,401 @@
+  /* ------------------------------------------------------------------------- */
+  /* 1. TAILWIND DIRECTIVES (MANDATORY for a real Tailwind setup) */
+  /* ------------------------------------------------------------------------- */
+  @tailwind base;
+  @tailwind components;
+  @tailwind utilities;
+
+  /* ------------------------------------------------------------------------- */
+  /* 2. GLOBAL THEME VARIABLES & BASE SETUP */
+  /* ------------------------------------------------------------------------- */
+  :root {
+      --bg-color: #0d061c; /* Deep Violet/Black */
+      --card-bg: rgba(255, 255, 255, 0.04); /* Translucent dark background */
+      --neon-purple: #9333ea; /* Primary Neon Purple */
+      --neon-blue: #3b82f6; /* Secondary Neon Blue */
+      --neon-green: #10b981; /* Accent Green for checkpoints */
+      font-family: 'Inter', sans-serif;
+  }
+
+  body {
+      /* Base Layout */
+      display: flex; /* Essential for sidebar + main content layout */
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      color: #f3f4f6;
+      overflow-x: hidden;
+
+      /* Background Layering (Image + Neon Noise/Gradients) */
+      background-color: var(--bg-color); 
+      background-image: 
+    url('../assets/background.png'),
+    radial-gradient(circle at 10% 50%, rgba(147, 51, 234, 0.1) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(59, 130, 246, 0.1) 0%, transparent 40%),
+    repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(255, 255, 255, 0.02) 1px, rgba(255, 255, 255, 0.02) 2px);
+      
+      background-size: cover, auto, auto, auto;
+      background-position: center, 10% 50%, 90% 80%, top left;
+      background-attachment: fixed, fixed, fixed, fixed;
+      background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+      
+      /* Font Consistency */
+      font-family: 'Inter', sans-serif;
+  }
+
+
+  /* ------------------------------------------------------------------------- */
+  /* 3. REUSABLE NEON GLOW EFFECTS (CARDS AND TEXT) */
+  /* ------------------------------------------------------------------------- */
+
+  /* Card style using theme variables for translucent background and purple/blue glow (from style.css) */
+  .glow-card {
+      background-color: var(--card-bg);
+      border: 1px solid rgba(147, 51, 234, 0.3);
+      box-shadow: 0 0 15px rgba(147, 51, 234, 0.3), 0 0 5px rgba(59, 130, 246, 0.3);
+      backdrop-filter: blur(5px);
+      transition: all 0.3s ease;
+  }
+  .glow-card:hover {
+      box-shadow: 0 0 25px rgba(147, 51, 234, 0.6), 0 0 10px rgba(59, 130, 246, 0.6);
+      transform: translateY(-2px);
+  }
+
+  /* More complex neon border using ::before pseudo-element (from main.css) */
+  .neon-border {
+      border: 1px solid rgba(135, 120, 255, 0.2); 
+      background: linear-gradient(to bottom right, #111827b0, #0d0c1dcb); 
+      background-clip: padding-box; 
+      position: relative;
+      border-radius: 12px; 
+      backdrop-filter: blur(5px); 
+  }
+  .neon-border::before {
+      content: '';
+      position: absolute;
+      top: -2px; bottom: -2px; left: -2px; right: -2px; 
+      background: linear-gradient(45deg, #a78bfa, #818cf8, #3b82f6); 
+      border-radius: 12px; 
+      z-index: -1; 
+      filter: blur(12px) opacity(0.8); 
+      opacity: 0.7; 
+  }
+
+  /* Inner background for cards if they need a solid darker area */
+  .card-inner {
+      background-color: #111827;
+  }
+
+  /* Text glow effect for titles */
+  .glow-text {
+      /* Combined text shadow from main.css inputs */
+      text-shadow: 0 0 12px #a78bfa, 0 0 25px #818cf8; 
+  }
+
+  /* Styling for the avatar border glow */
+  .avatar-glow {
+      box-shadow: 0 0 10px var(--neon-purple);
+  }
+  #user-avatar {
+      width: 55px;
+      height: 55px;
+      border-radius: 9999px;
+      border: 2px solid #fdfcfd; /* purple border */
+      object-fit: cover;
+  }
+
+
+  /* ------------------------------------------------------------------------- */
+  /* 4. ANIMATIONS & BUTTONS */
+  /* ------------------------------------------------------------------------- */
+  /* Keyframes for the subtle "electric pulse" effect on buttons */
+  @keyframes electric-pulse {
+      0% { transform: scale(1); box-shadow: 0 0 10px rgba(59, 130, 246, 0.5); }
+      50% { transform: scale(1.01); box-shadow: 0 0 20px rgba(59, 130, 246, 0.8), 0 0 30px rgba(147, 51, 234, 0.4); }
+      100% { transform: scale(1); box-shadow: 0 0 10px rgba(59, 130, 246, 0.5); }
+  }
+
+  /* Apply the pulse animation on hover for main buttons */
+  button:not(#continue-button):hover {
+      animation: electric-pulse 0.5s infinite alternate;
+  }
+
+
+  /* ------------------------------------------------------------------------- */
+  /* 5. LAYOUT & UTILITY CLASSES */
+  /* ------------------------------------------------------------------------- */
+   
+
+  main {
+      flex-grow: 1; 
+      position: relative;
+      overflow-y: auto; 
+      max-height: 100vh;
+      padding: 2.5rem; /* Add some padding around the main content */
+      display: flex;
+      flex-direction: column;
+      min-height: 0; 
+  }
+
+  /* Header definition (Fixed/Sticky behavior) */
+  header {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: transparent ;
+    backdrop-filter: none ;
+    z-index: 20;
+    padding: 0 16px;
+}
+
+  .app-header.scrolled {
+      background: rgba(17,24,39,0.7);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  }
+
+  /* Header content alignment */
+  .user-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-left: 8px;
+  }
+  .page-title {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      margin: 0;
+      font-size: 2rem;
+      font-weight: 800;
+      color: #F9FAFB;
+      pointer-events: none;
+      white-space: nowrap;
+      letter-spacing: 0.6px;
+  }
+  .right-spacer {
+      width: 64px;
+  }
+  main section {
+      padding-top: 100px !important; /* Ensure content clears the header */
+  }
+
+
+  /* Sidebar and Navigation */
+  .sidebar-active {
+      color: white;
+      background: linear-gradient(90deg, var(--neon-purple) 0%, rgba(147, 51, 234, 0) 100%);
+      border-radius: 9999px;
+      box-shadow: 0 0 15px rgba(147, 51, 234, 0.7);
+  }
+
+
+  /* Misc Utility */
+  .dot-complete { background-color: #34d399; } /* Green/Teal */
+  .dot-incomplete { background-color: #ef4444; } /* Red */
+  .logo-size-custom {
+      height: 5rem !important;
+      width: auto !important; 
+  }
+
+
+  /* ------------------------------------------------------------------------- */
+  /* 6. ADVANCED / SPECIFIC COMPONENTS */
+  /* ------------------------------------------------------------------------- */
+
+  /* Custom style for the Speech Bubble (Next Level Card) */
+  .speech-bubble {
+      position: relative;
+      border: 1px solid rgba(6, 182, 212, 0.5); 
+      box-shadow: 0 0 15px rgba(6, 182, 212, 0.3), 0 0 5px rgba(59, 130, 246, 0.3);
+  }
+
+  /* The tip of the speech bubble (pointing right to the roadmap) */
+  .speech-bubble::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      right: -10px;
+      width: 20px;
+      height: 20px;
+      background-color: var(--card-bg); /* Match card background */
+      border-top: 1px solid rgba(6, 182, 212, 0.5);
+      border-right: 1px solid rgba(6, 182, 212, 0.5);
+      transform: translateY(-50%) rotate(45deg);
+      z-index: 10;
+      display: none;
+  }
+  @media (min-width: 1024px) {
+      .speech-bubble::after {
+          display: block;
+      }
+  }
+
+  /* Full-screen overlay for login */
+  .login-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-color);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 50;
+  }
+.username {
+    background: none;
+    text-shadow: 0 0 6px rgba(147, 51, 234, 0.5);
+    color: #e5e7eb;
+}
+/* Sidebar Hover Expand & Logo Behavior */
+aside {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 4rem;
+    transition: width 0.3s ease;
+    overflow: hidden;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    justify-content: top; /* Center links in the 4rem width */
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    will-change: opacity, transform;
+}
+
+aside:hover {
+    width: 16rem;
+    align-items: flex-start;
+}
+
+aside .menu-text {
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+
+aside:hover .menu-text {
+    opacity: 1;
+    transform: translateX(0);
+}
+aside i {
+  min-width: 1.5rem;
+  text-align: center;
+  color: inherit;
+  transition: color 0.3s ease;
+}
+
+aside .logo-img {
+    height: 4rem;             /* fixed height */
+    width: auto;              /* auto width to maintain aspect ratio */
+    object-fit: contain;      /* keeps logo crisp */
+    transform-origin: left;   /* ensures zoom from left edge */
+    transition: transform 0.3s ease;
+}
+
+aside:hover .logo-img {
+    transform: none;          /* no scaling — keeps same size */
+}
+
+
+/* ---------------- Lumitly Sidebar Title ---------------- */
+.lumitly-text {
+    color: #F9FAFB; /* same as .page-title text color */
+    letter-spacing: 0.6px;
+    white-space: nowrap;
+    text-shadow: 0 0 12px #a78bfa, 0 0 25px #818cf8; /* glow-text match */
+    transform: translateX(-15px);
+    opacity: 0;
+}
+
+/* Fade + slide in when sidebar expands */
+aside:hover .lumitly-text {
+    opacity: 1;
+    transform: translateX(0);
+}
+aside a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 9999px;
+  color: #ffffff;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+aside a:hover {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+:root {
+  --fade-distance: 250px;
+}
+/* Initially hide text labels */
+aside .menu-text {
+    opacity: 0;
+    width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+/* On hover, show labels smoothly */
+aside:hover .menu-text {
+    opacity: 1;
+    width: auto;
+    margin-left: 8px;
+    transform: translateX(0);
+}
+
+/* Align items properly */
+aside a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border-radius: 9999px;
+    color: #9ca3af;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+/* Hover styles for links */
+aside a:hover {
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Active link (Dashboard) */
+.sidebar-active {
+    color: white;
+    background: linear-gradient(90deg, var(--neon-purple) 0%, rgba(147, 51, 234, 0) 100%);
+    border-radius: 9999px;
+    box-shadow: 0 0 15px rgba(147, 51, 234, 0.7);
+}
+i[data-lucide] {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+svg.lucide {
+  stroke: white !important;
+  width: 26px !important;
+  height: 26px !important;
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+aside i[data-lucide],
+aside svg.lucide {
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: inline-block !important;
+}

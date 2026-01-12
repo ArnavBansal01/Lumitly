@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS (CDN Version) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="./styles/main.css">
+</head>
+
+<body class="antialiased">
+    <!-- Sidebar -->
+<aside class="sidebar group flex flex-col border-r border-violet-700/30 bg-black/30 backdrop-blur-lg transition-all duration-300 w-20 hover:w-56 overflow-hidden items-start">
+  
+  <!-- Logo Section -->
+  <div class="logo-container flex items-center gap-3 py-4 px-3 w-full justify-start">
+    <img src="./assets/logo.png" alt="Lumitly Logo" class="w-10 h-10 flex-shrink-0">
+    <h2 class="lumitly-text text-xl font-semibold glow-text whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">Lumitly</h2>
+  </div>
+
+  <!-- Menu Section -->
+  <nav class="menu flex-1 flex flex-col mt-4 space-y-2 text-sm md:text-base items-start w-full">
+    <a href="../dashboard/index.html" class="flex items-center gap-3 px-4 py-2 text-violet-400 hover:text-violet-300 transition justify-start w-full">
+      <i data-lucide="home" class="w-5 h-5 flex-shrink-0"></i>
+      <span class="menu-text whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">Dashboard</span>
+    </a>
+    
+    <a href="../Arnav/index.html" class="flex items-center gap-3 px-4 py-2 text-gray-400 hover:text-violet-300 transition justify-start w-full">
+      <i data-lucide="trending-up" class="w-5 h-5 flex-shrink-0"></i>
+      <span class="menu-text whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">Progress</span>
+    </a>
+    <a href="../Social/index.html" class="flex items-center gap-3 px-4 py-2 text-gray-400 hover:text-violet-300 transition justify-start w-full">
+      <i data-lucide="users" class="w-5 h-5 flex-shrink-0"></i>
+      <span class="menu-text whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">Community</span>
+    </a>
+    <a href="../Profile/index.html" class="flex items-center gap-3 px-4 py-2 text-gray-400 hover:text-violet-300 transition justify-start w-full">
+      <i data-lucide="user" class="w-5 h-5 flex-shrink-0"></i>
+      <span class="menu-text whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">Profile</span>
+    </a>
+    <a href="../index.php" class="flex items-center gap-3 px-4 py-2 text-gray-400 hover:text-violet-300 transition justify-start w-full">
+      <i data-lucide="settings" class="w-5 h-5 flex-shrink-0"></i>
+      <span class="menu-text whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">Log Out</span>
+    </a>
+  </nav>
+</aside>
+
+
+
+    <!-- Main Content -->
+        <main class="flex-1">
+            <!-- App Header -->
+            <header class="header">
+        <div class="w-14"></div>
+        <h1 class="page-title glow-text text-xl md:text-3xl">Dashboard</h1>
+        <div class="user-left">
+            <span id="user-display-name" class="text-xl font-semibold tracking-wider text-purple-300">Arnav Bansal</span>
+
+            <img id="user-avatar" class="avatar-glow" src="https://placehold.co/55x55/9333ea/ffffff?text=U" alt="User Avatar">
+        </div>
+    </header>
+         <!-- 🌟 Dashboard Main Section -->
+<section class="main-content p-6 md:p-10 space-y-10">
+
+  
+    <!-- User Info -->
+    
+
+  <!-- Main Dashboard Grid -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+    <!-- 🦉 Main Task Card -->
+    <div class="relative flex glow-card rounded-3xl p-6 lg:p-8 speech-bubble interactive-card">
+      <div class="absolute -top-10 left-1/4 transform -translate-x-1/2 text-4xl" role="img" aria-label="Owl">🦉</div>
+
+      <div class="flex flex-col space-y-6 pt-4 w-full">
+        <p class="text-gray-200 text-lg leading-relaxed">
+          Our last session was about JavaScript AJAX introduction. Now we move toward AJAX form submission.
+        </p>
+        <div id="current_level" class="text-2xl font-bold text-purple-400 border-t border-purple-800 pt-4">
+--</div>
+
+
+        <!-- Continue Button -->
+        <button id="continue-button"
+                class="w-3/4 lg:w-1/2 py-3 rounded-xl text-lg font-semibold bg-cyan-500 text-gray-900
+                       shadow-lg shadow-cyan-500/50 hover:bg-cyan-400 btn-neon">
+          Continue
+        </button>
+      </div>
+    </div>
+
+    <!-- 🗺️ Learning Path Card -->
+    <div class="glow-card rounded-3xl p-6 lg:p-8 relative overflow-hidden interactive-card h-80">
+      <h2 class="text-xl font-semibold mb-4 text-purple-300 sr-only">Learning Path</h2>
+
+      <!-- Map Pin -->
+      <div class="absolute top-[22%] left-[10%] transform -translate-x-1/2 z-10">
+        <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z"
+                fill="#EF4444" stroke="#FEE2E2" stroke-width="1.5" />
+          <circle cx="12" cy="9" r="3" fill="white" />
+        </svg>
+      </div>
+
+      <!-- SVG Learning Path Visualization -->
+      <div class="relative w-full h-full pt-4">
+        <svg viewBox="0 0 500 250" class="w-full h-auto max-h-full">
+          <!-- Full Path -->
+          <path d="M 50 50 C 100 80, 150 90, 170 120 C 200 140, 230 140, 250 150 C 300 120, 370 110, 420 150"
+                fill="none" stroke="#4B5563" stroke-width="4" stroke-dasharray="10 10" stroke-linecap="round"
+                style="filter: drop-shadow(0 0 1px rgba(255,255,255,0.2));" />
+          <!-- Active Path -->
+          <path d="M 50 50 C 100 80, 150 90, 170 120 C 200 140, 230 140, 250 150"
+                fill="none" stroke="#E0F2FE" stroke-width="6" stroke-dasharray="10 10" stroke-linecap="round"
+                stroke-linejoin="round" class="current-level-glow" />
+
+          <!-- Checkpoints -->
+          <circle cx="50" cy="50" r="14" fill="#10B981" class="shadow-lg checkpoint-glow" />
+          <text x="50" y="54" text-anchor="middle" fill="white" font-size="18" font-weight="bold">✔</text>
+          <text x="50" y="72" text-anchor="middle" fill="white" font-size="12">74</text>
+
+          <circle cx="170" cy="120" r="12" fill="#10B981" class="shadow-lg checkpoint-glow" />
+          <text x="170" y="124" text-anchor="middle" fill="white" font-size="16" font-weight="bold">✔</text>
+          <text x="170" y="142" text-anchor="middle" fill="white" font-size="12">75</text>
+
+          <circle cx="250" cy="150" r="15" fill="var(--neon-cyan)" class="shadow-lg current-level-glow" />
+          <text x="250" y="172" text-anchor="middle" fill="white" font-size="14" font-weight="bold">76</text>
+
+          <circle cx="420" cy="150" r="10" fill="rgba(255,255,255,0.1)" class="shadow-lg" />
+          <text x="420" y="172" text-anchor="middle" fill="gray" font-size="12" font-weight="bold">77</text>
+        </svg>
+
+        <!-- Buttons & Labels -->
+        <button id="lets-go-button"
+                class="absolute bottom-6 left-6 py-2 px-6 rounded-lg text-sm font-semibold bg-cyan-600
+                       text-white shadow-lg shadow-cyan-600/50 hover:bg-cyan-500 btn-neon">
+          Let's go
+        </button>
+        <div class="absolute bottom-6 right-6 bg-teal-600/80 p-2 rounded-xl text-sm font-medium
+                    text-white shadow-lg shadow-teal-500/50">
+          AJAX form submission
+        </div>
+      </div>
+    </div>
+
+    <!-- 🏆 Leaderboard Card -->
+    <div class="glow-card rounded-3xl p-6 lg:p-8 interactive-card">
+      <h2 class="text-xl font-bold mb-6 text-yellow-300 flex items-center leaderboard-label-glow">
+        <!-- Podium SVG -->
+        <svg class="w-6 h-6 mr-2" viewBox="0 0 24 24" fill="none">
+          <rect x="7" y="5" width="6" height="15" rx="1.5" fill="#FBBF24" />
+          <rect x="1" y="12" width="6" height="8" rx="1.5" fill="#9CA3AF" />
+          <rect x="13" y="15" width="6" height="5" rx="1.5" fill="#B45309" />
+        </svg>
+        Leaderboards
+      </h2>
+
+      <ul class="space-y-4">
+        <li class="flex justify-between items-center">
+          <div class="flex items-center space-x-3">
+            <img src="uploaded:image_bd1ad3.png-76878d25-3e28-4547-a943-453a26118a26"
+                 onerror="this.onerror=null; this.src='https://placehold.co/100x100/FACC15/000000?text=A';"
+                 class="w-10 h-10 rounded-full border-2 border-yellow-500 object-cover" alt="Anish Kumar">
+  <span id="top1-name" class="font-medium text-lg leaderboard-name-glow">---</span>
+          </div>
+  <span id="top1-xp" class="text-xl font-bold text-yellow-400 leaderboard-score-glow">0 XP</span>
+        </li>
+
+        <li class="flex justify-between items-center">
+          <div class="flex items-center space-x-3">
+            <img src="uploaded:image_30a3fe.png-51e30c51-219d-403d-a175-cd1e5f833f90"
+                 onerror="this.onerror=null; this.src='https://placehold.co/100x100/9CA3AF/000000?text=S';"
+                 class="w-10 h-10 rounded-full border-2 border-gray-400 object-cover" alt="Sushen Gupta">
+  <span id="top2-name" class="font-medium text-lg leaderboard-name-glow">---</span>
+          </div>
+  <span id="top2-xp" class="text-xl font-bold text-yellow-400 leaderboard-score-glow">0 XP</span>
+        </li>
+
+        <li class="flex justify-between items-center">
+          <div class="flex items-center space-x-3">
+            <img src="uploaded:image_bcb0e5.png-a9b88b2d-17cc-43e2-87d8-8ef133848be1"
+                 onerror="this.onerror=null; this.src='https://placehold.co/100x100/C2410C/FFFFFF?text=A';"
+                 class="w-10 h-10 rounded-full border-2 border-orange-700 object-cover" alt="Aarushi Babbar">
+  <span id="top3-name" class="font-medium text-lg leaderboard-name-glow">---</span>
+          </div>
+  <span id="top3-xp" class="text-xl font-bold text-yellow-400 leaderboard-score-glow">0 XP</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- 📈 Learning Curve Panel -->
+    <div class="panel learning-curve">
+      <div class="glow-card rounded-3xl p-6 lg:p-8 interactive-card sparkle-background">
+        <h3 class="text-xl font-bold text-pink-400">Learning Curve</h3>
+        <!-- SVG Curve -->
+        <svg viewBox="0 0 550 180" class="w-full h-auto learning-curve-svg">
+          <defs>
+            <linearGradient id="curveGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop stop-color="#3afff7" offset="0%" />
+              <stop stop-color="#d44a9e" offset="30%" />
+              <stop stop-color="#ff00a2" offset="65%" />
+              <stop stop-color="#6e2d93" offset="100%" />
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <path d="M 10 120 C 80 160, 150 50, 250 80 C 350 110, 450 40, 520 20"
+                fill="none" stroke="url(#curveGradient)" stroke-width="5"
+                stroke-linecap="round" stroke-linejoin="round"
+                style="filter:url(#glow);" />
+          <circle cx="250" cy="80" r="10" fill="#ff00a2" />
+          <text x="250" y="60" text-anchor="middle" fill="#ff6b81" font-size="14" font-weight="bold">You're here</text>
+          <text x="10" y="140" text-anchor="start" fill="#3afff7" font-size="14">Start</text>
+          <text x="520" y="0" text-anchor="end" fill="#6e2d93" font-size="14">Master of JavaScript</text>
+        </svg>
+        <div class="text-5xl font-extrabold text-pink-300 mt-6">Day 52</div>
+      </div>
+    </div>
+
+  </div> <!-- End Grid -->
+</section>
+
+
+        </main>
+
+        <script>
+document.addEventListener("scroll", () => {
+  const sidebar = document.querySelector("aside");
+  const items = sidebar.querySelectorAll("a");
+  const scrollY = window.scrollY;
+  const fadeStart = 50;  // px after which fade starts
+  const fadeEnd = 250;   // px after which items are fully invisible (changeable)
+  
+  items.forEach((item, index) => {
+    const progress = Math.min(Math.max((scrollY - fadeStart) / (fadeEnd - fadeStart), 0), 1);
+    const delay = index * 0.1; // line-by-line delay
+    item.style.opacity = Math.max(0, 1 - progress - delay);
+    item.style.transform = `translateY(${progress * 10}px)`;
+  });
+});
+</script>
+
+
+    <!-- Firebase & Lucide Init -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? initialAuthToken : null;
+
+        let app, db, auth;
+
+        async function initializeFirebase() {
+            if (!firebaseConfig) {
+                console.error("Firebase configuration missing");
+                return;
+            }
+            try {
+                app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+                if (initialAuthToken) await signInWithCustomToken(auth, initialAuthToken);
+                else await signInAnonymously(auth);
+                console.log("Firebase initialized:", auth.currentUser.uid);
+            } catch (error) {
+                console.error("Firebase error:", error);
+            }
+        }
+        initializeFirebase();
+
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+    </script>
+   
+
+<script>
+fetch("http://localhost/zinnovatio/Arnav/backend/fetch_data.php")
+  .then(response => response.json())
+  .then(data => {
+    console.log("🏆 Leaderboard Data:", data);
+
+    const top1 = data.top_user_1 || {};
+    const top2 = data.top_user_2 || {};
+    const top3 = data.top_user_3 || {};
+
+    // Update leaderboard names and XP
+    document.getElementById("top1-name").textContent = top1.name || "---";
+    document.getElementById("top1-xp").textContent = `${top1.xp || 0} XP`;
+
+    document.getElementById("top2-name").textContent = top2.name || "---";
+    document.getElementById("top2-xp").textContent = `${top2.xp || 0} XP`;
+
+    document.getElementById("top3-name").textContent = top3.name || "---";
+    document.getElementById("top3-xp").textContent = `${top3.xp || 0} XP`;
+const levelElem = document.getElementById("current_level");
+    if (levelElem && data.level) {
+      levelElem.textContent = "Lvl " + data.level;
+      levelElem.classList.add("text-cyan-400", "drop-shadow-[0_0_10px_rgba(34,211,238,0.8)]");
+    } else {
+      levelElem.textContent = "--";
+    }
+  })
+  .catch(error => console.error("❌ Error fetching leaderboard data:", error));
+</script>
+  
+</body>
+</html>

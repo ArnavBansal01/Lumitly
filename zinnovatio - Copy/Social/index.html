@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS (CDN Version) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="./styles/main.css">
+</head>
+
+<body class="antialiased">
+    <!-- Sidebar -->
+<aside class="sidebar group flex flex-col border-r border-violet-700/30 bg-black/30 backdrop-blur-lg transition-all duration-300 w-20 hover:w-56 overflow-hidden items-start">
+  
+  <!-- Logo Section -->
+  <div class="logo-container flex items-center gap-3 py-4 px-3 w-full justify-start">
+    <img src="./assets/logo.png" alt="Lumitly Logo" class="w-10 h-10 flex-shrink-0">
+    <h2 class="lumitly-text text-xl font-semibold glow-text whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">Lumitly</h2>
+  </div>
+
+  <!-- Menu Section -->
+  <nav class="menu flex-1 flex flex-col mt-4 space-y-2 text-sm md:text-base items-start w-full">
+    <a href="../dashboard/index.html" class="flex items-center gap-3 px-4 py-2 text-violet-400 hover:text-violet-300 transition justify-start w-full">
+      <i data-lucide="home" class="w-5 h-5 flex-shrink-0"></i>
+      <span class="menu-text whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">Dashboard</span>
+    </a>
+    
+    <a href="../Arnav/index.html" class="flex items-center gap-3 px-4 py-2 text-gray-400 hover:text-violet-300 transition justify-start w-full">
+      <i data-lucide="trending-up" class="w-5 h-5 flex-shrink-0"></i>
+      <span class="menu-text whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">Progress</span>
+    </a>
+    <a href="../Social/index.html" class="flex items-center gap-3 px-4 py-2 text-gray-400 hover:text-violet-300 transition justify-start w-full">
+      <i data-lucide="users" class="w-5 h-5 flex-shrink-0"></i>
+      <span class="menu-text whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">Community</span>
+    </a>
+    <a href="../Profile/index.html" class="flex items-center gap-3 px-4 py-2 text-gray-400 hover:text-violet-300 transition justify-start w-full">
+      <i data-lucide="user" class="w-5 h-5 flex-shrink-0"></i>
+      <span class="menu-text whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">Profile</span>
+    </a>
+    <a href="../index.php" class="flex items-center gap-3 px-4 py-2 text-gray-400 hover:text-violet-300 transition justify-start w-full">
+      <i data-lucide="settings" class="w-5 h-5 flex-shrink-0"></i>
+      <span class="menu-text whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">Log Out</span>
+    </a>
+  </nav>
+</aside>
+
+
+
+    <!-- Main Content -->
+        <main class="flex-1">
+            <!-- App Header -->
+            <header class="header">
+        <div class="w-14"></div>
+        <h1 class="page-title glow-text text-xl md:text-3xl">Social</h1>
+        <div class="user-left">
+            <span id="user-display-name" class="text-xl font-semibold tracking-wider text-purple-300">Arnav Bansal</span>
+
+            <img id="user-avatar" class="avatar-glow" src="https://placehold.co/55x55/9333ea/ffffff?text=U" alt="User Avatar">
+        </div>
+    </header>
+            <section class="main-content p-6 md:p-10 space-y-10">
+
+  <!-- My Friends Section -->
+  <div class="my-friends-section">
+    <h2 class="text-xl font-semibold text-purple-300 mb-6">My Friends</h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      
+      <!-- Friend 1 -->
+      <div class="glow-card rounded-xl p-4 flex items-center justify-between bg-white/5 border border-white/10 hover:shadow-[0_0_15px_rgba(167,139,250,0.5)] transition cursor-pointer">
+        <div class="flex items-center min-w-0">
+          <div class="w-10 h-10 rounded-full bg-violet-700 text-white flex items-center justify-center font-bold mr-3 flex-shrink-0">AK</div>
+          <div class="min-w-0">
+            <p class="text-white font-medium truncate">Anish Kumar</p>
+            <p class="text-xs text-gray-400 flex items-center gap-1">⭐ 1,182</p>
+          </div>
+        </div>
+        <button class="px-3 py-1 text-xs text-white bg-purple-700 rounded hover:bg-purple-600 transition whitespace-nowrap">Message</button>
+      </div>
+
+      <!-- Friend 2 -->
+      <div class="glow-card rounded-xl p-4 flex items-center justify-between bg-red-800/20 border border-red-500/30 hover:shadow-[0_0_15px_rgba(248,113,113,0.4)] transition cursor-pointer">
+        <div class="flex items-center min-w-0">
+          <div class="w-10 h-10 rounded-full bg-red-700 text-white flex items-center justify-center font-bold mr-3 flex-shrink-0">RT</div>
+          <div class="min-w-0">
+            <p class="text-white font-medium truncate">Rhea T.</p>
+            <p class="text-xs text-gray-400 flex items-center gap-1">🏅 2,405</p>
+          </div>
+        </div>
+        <button class="px-3 py-1 text-xs text-white bg-purple-700 rounded hover:bg-purple-600 transition whitespace-nowrap">Message</button>
+      </div>
+
+      <!-- Friend 3 -->
+      <div class="glow-card rounded-xl p-4 flex items-center justify-between bg-white/5 border border-white/10 hover:shadow-[0_0_15px_rgba(255,165,0,0.4)] transition cursor-pointer">
+        <div class="flex items-center min-w-0">
+          <div class="w-10 h-10 rounded-full bg-orange-700 text-white flex items-center justify-center font-bold mr-3 flex-shrink-0">SR</div>
+          <div class="min-w-0">
+            <p class="text-white font-medium truncate">Sourav Rao</p>
+            <p class="text-xs text-gray-400 flex items-center gap-1">⭐ 950</p>
+          </div>
+        </div>
+        <button class="px-3 py-1 text-xs text-white bg-purple-700 rounded hover:bg-purple-600 transition whitespace-nowrap">Message</button>
+      </div>
+
+      <!-- Friend 4 -->
+      <div class="glow-card rounded-xl p-4 flex items-center justify-between bg-green-800/20 border border-green-500/30 hover:shadow-[0_0_15px_rgba(52,211,153,0.4)] transition cursor-pointer">
+        <div class="flex items-center min-w-0">
+          <div class="w-10 h-10 rounded-full bg-green-700 text-white flex items-center justify-center font-bold mr-3 flex-shrink-0">SJ</div>
+          <div class="min-w-0">
+            <p class="text-white font-medium truncate">Sam J.</p>
+            <p class="text-xs text-gray-400 flex items-center gap-1">💎 1,182</p>
+          </div>
+        </div>
+        <button class="px-3 py-1 text-xs text-white bg-purple-700 rounded hover:bg-purple-600 transition whitespace-nowrap">Message</button>
+      </div>
+
+      <!-- Friend 5 -->
+      <div class="glow-card rounded-xl p-4 flex items-center justify-between bg-yellow-800/20 border border-yellow-500/30 hover:shadow-[0_0_15px_rgba(250,204,21,0.4)] transition cursor-pointer">
+        <div class="flex items-center min-w-0">
+          <div class="w-10 h-10 rounded-full bg-yellow-700 text-white flex items-center justify-center font-bold mr-3 flex-shrink-0">VP</div>
+          <div class="min-w-0">
+            <p class="text-white font-medium truncate">Varun Patel</p>
+            <p class="text-xs text-gray-400 flex items-center gap-1">🔥 2,020</p>
+          </div>
+        </div>
+        <button class="px-3 py-1 text-xs text-white bg-purple-700 rounded hover:bg-purple-600 transition whitespace-nowrap">Message</button>
+      </div>
+
+      <!-- Friend 6 -->
+      <div class="glow-card rounded-xl p-4 flex items-center justify-between bg-pink-800/20 border border-pink-500/30 hover:shadow-[0_0_15px_rgba(236,72,153,0.4)] transition cursor-pointer">
+        <div class="flex items-center min-w-0">
+          <div class="w-10 h-10 rounded-full bg-pink-700 text-white flex items-center justify-center font-bold mr-3 flex-shrink-0">NK</div>
+          <div class="min-w-0">
+            <p class="text-white font-medium truncate">Nisha Kapoor</p>
+            <p class="text-xs text-gray-400 flex items-center gap-1">🌟 1,710</p>
+          </div>
+        </div>
+        <button class="px-3 py-1 text-xs text-white bg-purple-700 rounded hover:bg-purple-600 transition whitespace-nowrap">Message</button>
+      </div>
+
+      <!-- Friend 7 -->
+      <div class="glow-card rounded-xl p-4 flex items-center justify-between bg-blue-800/20 border border-blue-500/30 hover:shadow-[0_0_15px_rgba(96,165,250,0.4)] transition cursor-pointer">
+        <div class="flex items-center min-w-0">
+          <div class="w-10 h-10 rounded-full bg-blue-700 text-white flex items-center justify-center font-bold mr-3 flex-shrink-0">RK</div>
+          <div class="min-w-0">
+            <p class="text-white font-medium truncate">Rohit Khanna</p>
+            <p class="text-xs text-gray-400 flex items-center gap-1">💥 3,215</p>
+          </div>
+        </div>
+        <button class="px-3 py-1 text-xs text-white bg-purple-700 rounded hover:bg-purple-600 transition whitespace-nowrap">Message</button>
+      </div>
+
+      <!-- Friend 8 -->
+      <div class="glow-card rounded-xl p-4 flex items-center justify-between bg-purple-800/20 border border-purple-500/30 hover:shadow-[0_0_15px_rgba(167,139,250,0.5)] transition cursor-pointer">
+        <div class="flex items-center min-w-0">
+          <div class="w-10 h-10 rounded-full bg-purple-700 text-white flex items-center justify-center font-bold mr-3 flex-shrink-0">AM</div>
+          <div class="min-w-0">
+            <p class="text-white font-medium truncate">Aarushi Mehta</p>
+            <p class="text-xs text-gray-400 flex items-center gap-1">✨ 2,875</p>
+          </div>
+        </div>
+        <button class="px-3 py-1 text-xs text-white bg-purple-700 rounded hover:bg-purple-600 transition whitespace-nowrap">Message</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Like Minds Section -->
+  <div class="like-minds-section">
+    <h2 class="text-xl font-semibold text-purple-300 mb-6">Find Some Like Minds!!!</h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+
+      <!-- Like Mind 1 -->
+      <div class="rounded-xl p-4 bg-white/5 border border-white/10 hover:shadow-[0_0_15px_rgba(167,139,250,0.5)] transition">
+        <div class="flex items-center mb-3">
+          <div class="w-12 h-12 rounded-full bg-blue-700 text-white flex items-center justify-center text-lg font-bold mr-3">SG</div>
+          <div>
+            <p class="text-white font-medium">Sanya Gupta</p>
+            <p class="text-xs text-gray-400 flex items-center gap-1">⭐ 2,950</p>
+          </div>
+        </div>
+        <p class="text-xs text-gray-400 mb-3">UI Designer | Loves minimalism</p>
+        <div class="flex justify-between items-center">
+          <p class="text-xs text-gray-400">3 Mutual Friends</p>
+          <button class="px-3 py-1 text-xs text-white bg-purple-700 rounded hover:bg-purple-600 transition">Add Friend</button>
+        </div>
+      </div>
+
+      <!-- Like Mind 2 -->
+      <div class="rounded-xl p-4 bg-white/5 border border-white/10 hover:shadow-[0_0_15px_rgba(251,146,60,0.5)] transition">
+        <div class="flex items-center mb-3">
+          <div class="w-12 h-12 rounded-full bg-orange-700 text-white flex items-center justify-center text-lg font-bold mr-3">JK</div>
+          <div>
+            <p class="text-white font-medium">Jay Khanna</p>
+            <p class="text-xs text-gray-400 flex items-center gap-1">🏅 1,800</p>
+          </div>
+        </div>
+        <p class="text-xs text-gray-400 mb-3">Frontend Dev | Coffee Lover</p>
+        <div class="flex justify-between items-center">
+          <p class="text-xs text-gray-400">1 Mutual Friend</p>
+          <button class="px-3 py-1 text-xs text-white bg-purple-700 rounded hover:bg-purple-600 transition">Add Friend</button>
+        </div>
+      </div>
+
+      <!-- Like Mind 3 -->
+      <div class="rounded-xl p-4 bg-white/5 border border-white/10 hover:shadow-[0_0_15px_rgba(59,130,246,0.5)] transition">
+        <div class="flex items-center mb-3">
+          <div class="w-12 h-12 rounded-full bg-green-700 text-white flex items-center justify-center text-lg font-bold mr-3">AK</div>
+          <div>
+            <p class="text-white font-medium">Amit Khurana</p>
+            <p class="text-xs text-gray-400 flex items-center gap-1">💎 3,420</p>
+          </div>
+        </div>
+        <p class="text-xs text-gray-400 mb-3">Music Producer | Calm vibes</p>
+        <div class="flex justify-between items-center">
+          <p class="text-xs text-gray-400">2 Mutual Friends</p>
+          <button class="px-3 py-1 text-xs text-white bg-purple-700 rounded hover:bg-purple-600 transition">Add Friend</button>
+        </div>
+      </div>
+
+      <!-- Like Mind 4 -->
+      <div class="rounded-xl p-4 bg-white/5 border border-white/10 hover:shadow-[0_0_15px_rgba(244,114,182,0.5)] transition">
+        <div class="flex items-center mb-3">
+          <div class="w-12 h-12 rounded-full bg-pink-700 text-white flex items-center justify-center text-lg font-bold mr-3">RT</div>
+          <div>
+            <p class="text-white font-medium">Ritika Talwar</p>
+            <p class="text-xs text-gray-400 flex items-center gap-1">🌸 2,510</p>
+          </div>
+        </div>
+        <p class="text-xs text-gray-400 mb-3">Poet | Sunset Enthusiast</p>
+        <div class="flex justify-between items-center">
+          <p class="text-xs text-gray-400">4 Mutual Friends</p>
+          <button class="px-3 py-1 text-xs text-white bg-purple-700 rounded hover:bg-purple-600 transition">Add Friend</button>
+        </div>
+      </div>
+
+      <!-- Like Mind 5 -->
+      <div class="rounded-xl p-4 bg-white/5 border border-white/10 hover:shadow-[0_0_15px_rgba(34,197,94,0.5)] transition">
+        <div class="flex items-center mb-3">
+          <div class="w-12 h-12 rounded-full bg-green-700 text-white flex items-center justify-center text-lg font-bold mr-3">DP</div>
+          <div>
+            <p class="text-white font-medium">Dev Patel</p>
+            <p class="text-xs text-gray-400 flex items-center gap-1">🔥 1,900</p>
+          </div>
+        </div>
+        <p class="text-xs text-gray-400 mb-3">Full Stack Dev | Gym Buff</p>
+        <div class="flex justify-between items-center">
+          <p class="text-xs text-gray-400">5 Mutual Friends</p>
+          <button class="px-3 py-1 text-xs text-white bg-purple-700 rounded hover:bg-purple-600 transition">Add Friend</button>
+        </div>
+      </div>
+
+      <!-- Like Mind 6 -->
+      <div class="rounded-xl p-4 bg-white/5 border border-white/10 hover:shadow-[0_0_15px_rgba(168,85,247,0.5)] transition">
+        <div class="flex items-center mb-3">
+          <div class="w-12 h-12 rounded-full bg-purple-700 text-white flex items-center justify-center text-lg font-bold mr-3">NM</div>
+          <div>
+            <p class="text-white font-medium">Nirali Mehta</p>
+            <p class="text-xs text-gray-400 flex items-center gap-1">💫 3,105</p>
+          </div>
+        </div>
+        <p class="text-xs text-gray-400 mb-3">Photographer | Dream chaser</p>
+        <div class="flex justify-between items-center">
+          <p class="text-xs text-gray-400">2 Mutual Friends</p>
+          <button class="px-3 py-1 text-xs text-white bg-purple-700 rounded hover:bg-purple-600 transition">Add Friend</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+        </main>
+
+        <script>
+document.addEventListener("scroll", () => {
+  const sidebar = document.querySelector("aside");
+  const items = sidebar.querySelectorAll("a");
+  const scrollY = window.scrollY;
+  const fadeStart = 50;  // px after which fade starts
+  const fadeEnd = 250;   // px after which items are fully invisible (changeable)
+  
+  items.forEach((item, index) => {
+    const progress = Math.min(Math.max((scrollY - fadeStart) / (fadeEnd - fadeStart), 0), 1);
+    const delay = index * 0.1; // line-by-line delay
+    item.style.opacity = Math.max(0, 1 - progress - delay);
+    item.style.transform = `translateY(${progress * 10}px)`;
+  });
+});
+</script>
+
+
+    <!-- Firebase & Lucide Init -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? initialAuthToken : null;
+
+        let app, db, auth;
+
+        async function initializeFirebase() {
+            if (!firebaseConfig) {
+                console.error("Firebase configuration missing");
+                return;
+            }
+            try {
+                app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+                if (initialAuthToken) await signInWithCustomToken(auth, initialAuthToken);
+                else await signInAnonymously(auth);
+                console.log("Firebase initialized:", auth.currentUser.uid);
+            } catch (error) {
+                console.error("Firebase error:", error);
+            }
+        }
+        initializeFirebase();
+
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+    </script>
+   
+
+
+
+</body>
+</html>
